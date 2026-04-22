@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Yaadon ki Baarat ❤️</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcome">
+        <h1>Yaadon ki Baarat ❤️</h1>
+        <button onclick="startJourney()">Start Our Journey</button>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery hidden" id="gallery">
+        <h2>Our Beautiful Memories</h2>
+
+        <img id="slideshow" src="{{ url_for('static', filename='images/photo1.jpg') }}" class="photo">
+
+        <p id="caption" class="caption">Loading memories...</p>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="{{ url_for('static', filename='music/song.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <!-- Images from Python -->
+    <script>
+        let images = {{ images | tojson }};
+    </script>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
